@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Vending Error Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="opening-screen" class="screen">
+    <div class="opening-content">
+      <h1 class="title">Vending Error Finder</h1>
+      <div class="info-section">
+        <h3>【ルール】</h3>
+        <ul>
+          <li>券売機の挙動を確認し、バグを見つけてください。</li>
+          <li>「通常モード」で確認し、「報告モード」で指摘します。</li>
+        </ul>
+      </div>
+      <button class="start-button-style" onclick="startGame()">ゲームスタート</button>
+    </div>
+  </div>
+
+  <div id="vending-machine" class="screen" style="display: none;">
+    <div class="header-area">
+      <div id="message-bar" class="message-bar" onclick="handleAction('message-bar')">ご希望のボタンにふれてください</div>
+      <button class="lang-button" onclick="handleAction('english')">English<br><span class="lang-sub">1ヶ国語対応</span></button>
+    </div>
+    <div class="main-grid">
+      <button class="grid-button ticket" onclick="handleAction('ticket')">
+        <div class="btn-title" id="text-ticket-title">きっぷ<span>を買う</span></div>
+      </button>
+      <button class="grid-button charge" onclick="handleAction('charge')">
+        <div class="btn-title" id="text-charge-title">チャージ<span>をする</span></div>
+      </button>
+      <button class="grid-button commuter" onclick="handleAction('commuter')">
+        <div class="btn-title" id="text-commuter-title">定期券<span>を買う</span></div>
+      </button>
+      <button class="grid-button ic-card" onclick="handleAction('ic-card')">
+        <div class="btn-title" id="text-ic-title">LOGICA<span>を買う</span></div>
+      </button>
+    </div>
+    <div id="vending-footer">
+      <div class="footer-left">
+        <div id="stage-count">STAGE: 1 / 5</div>
+        <div class="progress-container"><div id="progress-bar"></div></div>
+      </div>
+      <div class="mode-selector">
+        <button id="btn-normal" class="mode-btn active" onclick="enterNormalMode()">通常モード</button>
+        <button id="btn-report" class="mode-btn report" onclick="enterDebugMode()">報告モード</button>
+      </div>
+      <div class="footer-right">SCORE <span id="score-display">0</span></div>
+    </div>
+  </div>
+
+  <div id="result-screen" class="screen" style="display: none;">
+    <div class="opening-content">
+      <h1 class="title">Result</h1>
+      <div class="info-section" style="text-align: center;">
+        <p>最終スコア</p>
+        <div id="final-score" style="font-size: 80px; color: #ffca28; font-weight: bold; margin: 20px 0;">0</div>
+      </div>
+      <button class="start-button-style" onclick="location.reload()">もう一度プレイする</button>
+    </div>
+  </div>
+
+  <div id="stub-screen" class="screen" style="display: none;">
+    <div class="stub-content">
+      <h2 id="stub-title">画面名</h2>
+      <button class="back-button" onclick="returnToMenu()">戻る</button>
+    </div>
+  </div>
+
+  <div id="judge-overlay" class="judge-hidden">
+    <div id="judge-icon"></div>
+    <div id="judge-text"></div>
+  </div>
+
+  <script src="bugs.js"></script>
+  <script src="vending.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

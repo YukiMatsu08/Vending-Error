@@ -41,7 +41,7 @@ function triggerSound(key) {
         'click': 'assets/audio/se_click_single.mp3',
         'correct': 'assets/audio/se_answer_correct.mp3',
         'incorrect': 'assets/audio/se_answer_incorrect.mp3',
-        'confirm': 'assets/audio/se_select_conform.mp3',
+        'confirm': 'assets/audio/se_select_confirm.mp3', // タイポ修正
         'cancel': 'assets/audio/se_select_cancel.mp3'
     };
     if (sounds[key]) {

@@ -76,3 +76,21 @@ body {
 #stub-screen { display: none; justify-content: center; align-items: center; background-color: #003399; color: white; flex-direction: column; }
 #stub-screen.bsod-mode { background-color: #0000aa !important; }
 .back-button { margin-top: 20px; padding: 10px 25px; cursor: pointer; }
+
+/* style.css に追加・修正 */
+#result-screen {
+    background-color: #1a1a1a;
+    display: none; /* JSでflexに切り替える */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    z-index: 4000; /* 他の画面より前面に持ってくる */
+}
+
+/* style.css の最下部などに追加、または上書き */
+#stub-screen.bsod-mode {
+    background-color: #5a0000 !important; /* 警告色のダークレッド */
+    border: 4px solid #ff0000 !important;  /* 枠線も赤く */
+}
